@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import DemoModal from "@/components/DemoModal";
 export default function ContactPage() {
+  const { executeRecaptcha } = useGoogleReCaptcha();
   const [demoOpen, setDemoOpen] = useState(false);
   const [mapMounted, setMapMounted] = useState(false);
   const [form, setForm] = useState({
@@ -27,9 +29,11 @@ export default function ContactPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!executeRecaptcha) return;
     setSubmitting(true);
     setStatus(null);
     try {
+      const recaptchaToken = await executeRecaptcha("demo_request");
       const res = await fetch("/api/demo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -42,6 +46,7 @@ export default function ContactPage() {
           hospitalSize: "Not specified",
           interest: "Contact Form Inquiry",
           message: form.message,
+          recaptchaToken,
         }),
       });
       if (res.ok) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 const FORM_TOKEN = "[SHOW_CONTACT_FORM]";
 
@@ -84,6 +85,7 @@ function TypingMessage({ content, animate }) {
 }
 
 function InlineContactForm({ onSubmitSuccess }) {
+  const { executeRecaptcha } = useGoogleReCaptcha();
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -94,8 +96,10 @@ function InlineContactForm({ onSubmitSuccess }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (!executeRecaptcha) return;
     setSubmitting(true);
     try {
+      const recaptchaToken = await executeRecaptcha("demo_request");
       await fetch("/api/demo", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -108,6 +112,7 @@ function InlineContactForm({ onSubmitSuccess }) {
           hospitalSize: "—",
           interest: "Demo Request (via chat)",
           message: "",
+          recaptchaToken,
         }),
       });
       setDone(true);
