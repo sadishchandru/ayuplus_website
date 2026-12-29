@@ -8,6 +8,12 @@ export default function PricingLayout({ children }) {
     ],
   };
 
+  const returnPolicy = {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "IN",
+    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+  };
+
   const productOffers = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -26,6 +32,7 @@ export default function PricingLayout({ children }) {
         description: "Essential features for solo Ayurvedic practitioners. 1 user login.",
         url: "https://www.ayuplus.in/pricing",
         availability: "https://schema.org/InStock",
+        hasMerchantReturnPolicy: returnPolicy,
       },
       {
         "@type": "Offer",
@@ -36,6 +43,7 @@ export default function PricingLayout({ children }) {
         description: "Complete clinical workflow — Vaidya Mode, Pharmacy, OPD + IPD. Up to 10 user logins.",
         url: "https://www.ayuplus.in/pricing",
         availability: "https://schema.org/InStock",
+        hasMerchantReturnPolicy: returnPolicy,
       },
       {
         "@type": "Offer",
@@ -46,6 +54,7 @@ export default function PricingLayout({ children }) {
         description: "Full Ayurvedic clinical system — all 7 Panchakarma forms, 9 case sheets, Prakruti assessment. Up to 25 user logins.",
         url: "https://www.ayuplus.in/pricing",
         availability: "https://schema.org/InStock",
+        hasMerchantReturnPolicy: returnPolicy,
       },
       {
         "@type": "Offer",
@@ -56,6 +65,7 @@ export default function PricingLayout({ children }) {
         description: "Complete solution for large hospitals and multi-branch networks. Unlimited user logins. AI prescription support.",
         url: "https://www.ayuplus.in/pricing",
         availability: "https://schema.org/InStock",
+        hasMerchantReturnPolicy: returnPolicy,
       },
     ],
   };
