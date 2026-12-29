@@ -90,9 +90,17 @@ export default function DigitalPrescriptionPage() {
           <p className="ayup-section-sub font-normal text-[16px] md:text-[18px] md:leading-[39px] tracking-[0.07px] text-center text-[#4A5565] mb-[28px] max-w-2xl mx-auto">
             One screen. Complete consultation. From pain assessment and Asta Sthana Pariksha to medicine prescription and diet advice — then send the prescription digitally to the patient. No paper, ever.
           </p>
-          <button onClick={openModal} className="border-2 border-[#5A9A04] text-[#5A9A04] bg-transparent font-medium text-[14px] md:text-[18px] leading-[28px] tracking-[-0.44px] px-[20px] py-[10px] md:px-[28px] md:py-[14px] rounded-[8px] cursor-pointer hover:bg-[#5A9A04] hover:text-white transition-all duration-300 hover:scale-105 active:scale-95">
-            Book Free Demo →
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button type="button" onClick={openModal} className="w-full sm:w-auto border-2 border-[#5A9A04] text-[#5A9A04] bg-transparent font-medium text-[14px] md:text-[18px] leading-[28px] tracking-[-0.44px] px-[20px] py-[10px] md:px-[28px] md:py-[14px] rounded-[8px] cursor-pointer hover:bg-[#5A9A04] hover:text-white transition-all duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A63E] focus-visible:ring-offset-2">
+              Book Free Demo →
+            </button>
+            <Link
+              href="/#ai-prescription-scanning"
+              className="w-full sm:w-auto inline-flex items-center justify-center font-['Inter'] font-medium text-[14px] md:text-[18px] leading-[28px] tracking-[-0.44px] text-[#003d1a] bg-[#f0faf4] border border-[#c8e6d0] px-[20px] py-[10px] md:px-[24px] md:py-[14px] rounded-[8px] hover:bg-[#dcfce7] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A63E] focus-visible:ring-offset-2"
+            >
+              Watch AI prescription scanning
+            </Link>
+          </div>
         </div>
       </section>
 

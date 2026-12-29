@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Hero from "@/components/Hero";
 import VideoTour from "@/components/VideoTour";
+import AiPrescriptionScanning from "@/components/AiPrescriptionScanning";
 import Stats from "@/components/Stats";
 import VaidyaMode from "@/components/VaidyaMode";
 import Features from "@/components/Features";
@@ -22,6 +23,7 @@ export default function Home() {
 
       <SocialProofBar />
       <VideoTour />
+      <AiPrescriptionScanning onOpenModal={openModal} />
       <Stats />
       <VaidyaMode />
       <Features />

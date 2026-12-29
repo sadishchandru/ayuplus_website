@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 const INTEREST_OPTIONS = [
@@ -37,6 +37,20 @@ export default function DemoModal({ isOpen, onClose }) {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSuccess(false);
+        setError("");
+        setForm(initialForm);
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -99,10 +113,12 @@ export default function DemoModal({ isOpen, onClose }) {
               Request a Hospital Demo
             </h2>
             <p className="font-['Inter'] text-[14px] text-[#4A5565] mt-0.5">
-              We'll set up a personalized walkthrough for your team.
+              We&apos;ll set up a personalized walkthrough for your team.
             </p>
           </div>
           <button
+            type="button"
+            aria-label="Close modal"
             onClick={handleClose}
             className="text-gray-400 hover:text-gray-600 transition-colors ml-4 flex-shrink-0 mt-1"
           >
@@ -251,7 +267,7 @@ export default function DemoModal({ isOpen, onClose }) {
               {/* Message */}
               <div>
                 <label className="block font-['Inter'] text-[13px] font-medium text-[#344054] mb-1">
-                  Anything specific you'd like to see?
+                  Anything specific you&apos;d like to see?
                 </label>
                 <textarea
                   name="message"
@@ -277,7 +293,7 @@ export default function DemoModal({ isOpen, onClose }) {
               </button>
 
               <p className="text-center font-['Inter'] text-[12px] text-[#99A1AF]">
-                No spam. We'll only contact you about your demo.
+                No spam. We&apos;ll only contact you about your demo.
               </p>
             </form>
           )}
